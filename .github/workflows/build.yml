@@ -17,10 +17,13 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 9.2.0
+          gradle-version: current
 
       - name: Unzip project
         run: unzip -q litematica-autobuilder-source.zip -d project
+
+      - name: Use newest Loom 1.17
+        run: sed -i "s/1.14-SNAPSHOT/1.17-SNAPSHOT/" project/autobuilder/build.gradle
 
       - name: Resolve Litematica and MaLiLib versions
         run: |
