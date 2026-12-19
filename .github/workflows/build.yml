@@ -22,9 +22,6 @@ jobs:
       - name: Unzip project
         run: unzip -q litematica-autobuilder-source.zip -d project
 
-      - name: Use newest Loom 1.17
-        run: sed -i "s/1.14-SNAPSHOT/1.17-SNAPSHOT/" project/autobuilder/build.gradle
-
       - name: Resolve Litematica and MaLiLib versions
         run: |
           for p in litematica malilib; do
@@ -35,7 +32,6 @@ jobs:
             test -n "$id" && test "$id" != "null"
             sed -i "s/^${p}_version=.*/${p}_version=$id/" project/autobuilder/gradle.properties
           done
-          cat project/autobuilder/gradle.properties
 
       - name: Build
         working-directory: project/autobuilder
